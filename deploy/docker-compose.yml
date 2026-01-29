@@ -1,0 +1,187 @@
+# ============================================
+# MCPHub Local Development Environment
+# ============================================
+version: '3.9'
+
+services:
+  # ===========================================
+  # PostgreSQL Database
+  # ===========================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: mcphub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mcphub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mcphub_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-mcphub}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../database/migrations:/docker-entrypoint-initdb.d/migrations:ro
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mcphub} -d ${POSTGRES_DB:-mcphub}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mcphub-network
+
+  # ===========================================
+  # Redis Cache & Session Store
+  # ===========================================
+  redis:
+    image: redis:7-alpine
+    container_name: mcphub-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 128mb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD:-mcphub_redis_dev}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-mcphub_redis_dev}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mcphub-network
+
+  # ===========================================
+  # MCPHub Application
+  # ===========================================
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: mcphub-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3000
+      
+      # Database
+      DATABASE_URL: postgres://${POSTGRES_USER:-mcphub}:${POSTGRES_PASSWORD:-mcphub_dev_password}@postgres:5432/${POSTGRES_DB:-mcphub}
+      
+      # Redis
+      REDIS_URL: redis://:${REDIS_PASSWORD:-mcphub_redis_dev}@redis:6379
+      
+      # Security
+      JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret_change_in_production}
+      SESSION_SECRET: ${SESSION_SECRET:-dev_session_secret_change_in_production}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-dev_encryption_key_32chars!}
+      
+      # GitHub Integration (for MCP server discovery)
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      
+      # NPM Registry (for package validation)
+      NPM_TOKEN: ${NPM_TOKEN:-}
+      
+      # Feature Flags
+      ENABLE_ANALYTICS: ${ENABLE_ANALYTICS:-true}
+      ENABLE_RATE_LIMITING: ${ENABLE_RATE_LIMITING:-true}
+      ENABLE_SERVER_VALIDATION: ${ENABLE_SERVER_VALIDATION:-true}
+      
+      # Logging
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      # Mount source for hot reload in development
+      - ../server:/app:ro
+      - ../client/dist:/app/public:ro
+      - app_logs:/app/logs
+      - app_uploads:/app/uploads
+    networks:
+      - mcphub-network
+
+  # ===========================================
+  # Development Client (Vite Dev Server)
+  # ===========================================
+  client-dev:
+    image: node:20-alpine
+    container_name: mcphub-client-dev
+    profiles:
+      - dev
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_URL: http://localhost:${APP_PORT:-3000}
+    ports:
+      - "${CLIENT_PORT:-5173}:5173"
+    volumes:
+      - ../client:/app
+      - client_node_modules:/app/node_modules
+    networks:
+      - mcphub-network
+
+  # ===========================================
+  # MCP Server Sandbox (for testing servers)
+  # ===========================================
+  sandbox:
+    image: node:20-alpine
+    container_name: mcphub-sandbox
+    profiles:
+      - sandbox
+    working_dir: /sandbox
+    command: sh -c "echo 'Sandbox ready' && tail -f /dev/null"
+    environment:
+      SANDBOX_MODE: "true"
+      MAX_EXECUTION_TIME: 30000
+    volumes:
+      - sandbox_data:/sandbox
+    networks:
+      - mcphub-network
+    # Security: run with limited capabilities
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    read_only: true
+    tmpfs:
+      - /tmp
+
+# ===========================================
+# Networks
+# ===========================================
+networks:
+  mcphub-network:
+    driver: bridge
+    name: mcphub-network
+
+# ===========================================
+# Volumes
+# ===========================================
+volumes:
+  postgres_data:
+    name: mcphub-postgres-data
+  redis_data:
+    name: mcphub-redis-data
+  app_logs:
+    name: mcphub-app-logs
+  app_uploads:
+    name: mcphub-app-uploads
+  client_node_modules:
+    name: mcphub-client-node-modules
+  sandbox_data:
+    name: mcphub-sandbox-data

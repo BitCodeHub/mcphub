@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCPHub — The Marketplace for MCP Connectors</title>
+    <meta name="description" content="Discover, publish, and connect MCP servers. The trusted marketplace for Model Context Protocol integrations that power AI agents and LLM applications.">
+    
+    <!-- Fonts: Inter for body, Instrument Serif for accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #09090b;
+            --bg-secondary: #18181b;
+            --bg-tertiary: #27272a;
+            --bg-elevated: rgba(255, 255, 255, 0.03);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-default: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(255, 255, 255, 0.15);
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-tertiary: #71717a;
+            --accent-primary: #10b981;
+            --accent-secondary: #34d399;
+            --accent-glow: rgba(16, 185, 129, 0.15);
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gradient-primary: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%);
+            --gradient-subtle: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+            --gradient-radial: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.15), transparent);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .serif {
+            font-family: 'Instrument Serif', Georgia, serif;
+        }
+        
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .container-narrow {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav.scrolled {
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .logo-mark::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--bg-primary);
+            border-radius: 7px;
+        }
+        
+        .logo-mark svg {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+        }
+        
+        .logo-text span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--text-secondary);
+            transform: translateY(-1px);
+        }
+        
+        .btn-gradient {
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+            font-weight: 600;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-default);
+        }
+        
+        .btn-secondary:hover {
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+            background: var(--bg-elevated);
+        }
+        
+        .btn-large {
+            padding: 14px 28px;
+            font-size: 15px;
+            border-radius: 10px;
+        }
+        
+        .btn-glow {
+            box-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-glow);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: var(--gradient-radial);
+            pointer-events: none;
+        }
+        
+        /* Animated grid background */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--border-subtle) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+            opacity: 0.5;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: clamp(48px, 8vw, 84px);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.0;
+            margin-bottom: 24px;
+        }
+        
+        .hero-title-accent {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 19px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+        
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-stat {
+            background: var(--bg-primary);
+            padding: 32px 24px;
+            text-align: center;
+        }
+        
+        .hero-stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-stat-label {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        /* Featured Servers Preview */
+        .servers-preview {
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        .servers-preview::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(180deg, var(--border-default), transparent 50%);
+            border-radius: 17px;
+            z-index: -1;
+        }
+        
+        .servers-frame {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 
+                0 0 0 1px var(--border-subtle),
+                0 20px 50px -10px rgba(0, 0, 0, 0.5),
+                0 0 100px var(--accent-glow);
+        }
+        
+        .servers-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .servers-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .servers-dots {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .servers-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .servers-dot.red { background: #ef4444; }
+        .servers-dot.yellow { background: #f59e0b; }
+        .servers-dot.green { background: #22c55e; }
+        
+        .servers-url {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .servers-url svg {
+            color: var(--accent-primary);
+        }
+        
+        .servers-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        .servers-content {
+            padding: 32px;
+        }
+        
+        .servers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .server-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .server-card:hover {
+            border-color: var(--border-default);
+            transform: translateY(-2px);
+        }
+        
+        .server-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        
+        .server-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .server-badge {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-primary);
+        }
+        
+        .server-badge.featured {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .server-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .server-desc {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        
+        .server-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+        
+        .server-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .server-meta-item svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        /* Trusted By */
+        .trusted {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .trusted-label {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 40px;
+        }
+        
+        .trusted-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 64px;
+            flex-wrap: wrap;
+            opacity: 0.4;
+        }
+        
+        .trusted-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            letter-spacing: -0.02em;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 120px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .section-label {
+            font-size: 13px;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Problem Grid */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .problem-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        
+        .problem-card:hover {
+            border-color: var(--border-default);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .problem-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        
+        .problem-icon.red { background: rgba(239, 68, 68, 0.1); color: var(--error); }
+        .problem-icon.orange { background: rgba(249, 115, 22, 0.1); color: #f97316; }
+        .problem-icon.yellow { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        
+        .problem-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .problem-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* Solution Grid */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .solution-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .solution-card:hover {
+            border-color: var(--border-default);
+            transform: translateY(-4px);
+        }
+        
+        .solution-card:hover::before {
+            opacity: 1;
+        }
+        
+        .solution-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-primary);
+        }
+        
+        .solution-icon.cyan { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); }
+        .solution-icon.blue { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); }
+        .solution-icon.purple { background: rgba(139, 92, 246, 0.1); color: var(--accent-purple); }
+        
+        .solution-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .solution-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        
+        .step {
+            position: relative;
+            text-align: center;
+        }
+        
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: calc(50% + 48px);
+            width: calc(100% - 96px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), transparent);
+            opacity: 0.3;
+        }
+        
+        .step:last-child::after {
+            display: none;
+        }
+        
+        .step-number {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-default);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+            position: relative;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .step-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* Featured Servers Section */
+        .featured-section {
+            background: var(--bg-secondary);
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+        
+        .category-tab {
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .category-tab:hover {
+            color: var(--text-primary);
+            border-color: var(--border-default);
+        }
+        
+        .category-tab.active {
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+            border-color: transparent;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .featured-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+        
+        .featured-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+        
+        .featured-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .featured-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .featured-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .featured-card-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .featured-card-author {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+        
+        .featured-card-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .featured-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .featured-card-stats {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+        
+        .featured-card-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .featured-card-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        
+        .badge-verified {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-primary);
+        }
+        
+        .badge-featured {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .badge-official {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+        }
+        
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .pricing-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 36px;
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 60px var(--accent-glow);
+        }
+        
+        .pricing-popular {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--bg-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        
+        .pricing-name {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-price {
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+        
+        .pricing-price span {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--text-tertiary);
+        }
+        
+        .pricing-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            min-height: 42px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+        
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .pricing-features li svg {
+            flex-shrink: 0;
+            color: var(--accent-primary);
+            margin-top: 2px;
+        }
+        
+        .pricing-features li.disabled {
+            color: var(--text-tertiary);
+        }
+        
+        .pricing-features li.disabled svg {
+            color: var(--text-tertiary);
+        }
+        
+        .pricing-cta {
+            width: 100%;
+        }
+        
+        /* FAQ */
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 17px;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            gap: 16px;
+        }
+        
+        .faq-question svg {
+            flex-shrink: 0;
+            color: var(--text-tertiary);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.open .faq-question svg {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+        
+        .faq-answer-inner {
+            padding-bottom: 24px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* Final CTA */
+        .cta-section {
+            text-align: center;
+            padding: 160px 0;
+            background: var(--gradient-subtle);
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+            pointer-events: none;
+        }
+        
+        .cta-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .cta-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+        
+        .cta-trust {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            font-size: 13px;
+            color: var(--text-tertiary);
+            position: relative;
+        }
+        
+        .cta-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cta-trust-item svg {
+            color: var(--accent-primary);
+        }
+        
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 64px 0 32px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 64px;
+        }
+        
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-tertiary);
+            margin-top: 16px;
+            line-height: 1.7;
+        }
+        
+        .footer-col-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .footer-legal a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+        }
+        
+        .footer-legal a:hover {
+            color: var(--text-secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .pricing-grid,
+            .featured-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .problem-grid,
+            .solution-grid,
+            .servers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .step::after {
+                display: none;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-grid,
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .cta-trust {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="/" class="logo">
+                <div class="logo-mark">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                    </svg>
+                </div>
+                <span class="logo-text">MCP<span>Hub</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#servers" class="nav-link">Servers</a>
+                <a href="#how-it-works" class="nav-link">How it works</a>
+                <a href="#pricing" class="nav-link">For publishers</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </div>
+            
+            <div class="nav-cta">
+                <a href="#" class="nav-link">Sign in</a>
+                <a href="#servers" class="btn btn-primary">Explore servers</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>400+ MCP servers and growing</span>
+            </div>
+            
+            <h1 class="hero-title">
+                The marketplace for<br>
+                <span class="hero-title-accent">MCP connectors</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                Discover, publish, and connect Model Context Protocol servers. 
+                The trusted hub for integrations that power AI agents and LLM applications.
+            </p>
+            
+            <div class="hero-cta">
+                <a href="#servers" class="btn btn-gradient btn-large btn-glow">Browse servers</a>
+                <a href="#how-it-works" class="btn btn-secondary btn-large">Publish yours →</a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">400+</div>
+                    <div class="hero-stat-label">MCP Servers</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">50K+</div>
+                    <div class="hero-stat-label">Monthly installs</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">2,400+</div>
+                    <div class="hero-stat-label">Developers</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">120+</div>
+                    <div class="hero-stat-label">Verified publishers</div>
+                </div>
+            </div>
+            
+            <!-- Servers Preview -->
+            <div class="servers-preview">
+                <div class="servers-frame">
+                    <div class="servers-header">
+                        <div class="servers-header-left">
+                            <div class="servers-dots">
+                                <div class="servers-dot red"></div>
+                                <div class="servers-dot yellow"></div>
+                                <div class="servers-dot green"></div>
+                            </div>
+                            <div class="servers-url">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                mcphub.io/explore
+                            </div>
+                        </div>
+                        <div class="servers-search">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            Search 400+ servers...
+                        </div>
+                    </div>
+                    <div class="servers-content">
+                        <div class="servers-grid">
+                            <div class="server-card">
+                                <div class="server-card-header">
+                                    <div class="server-icon" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6);">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 3L2 12h3v9h6v-6h2v6h6v-9h3L12 3z"/></svg>
+                                    </div>
+                                    <span class="server-badge featured">Featured</span>
+                                </div>
+                                <div class="server-name">Notion MCP</div>
+                                <div class="server-desc">Full Notion workspace integration. Search, create, and update pages and databases.</div>
+                                <div class="server-meta">
+                                    <span class="server-meta-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        4.9
+                                    </span>
+                                    <span class="server-meta-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                        12.4k
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="server-card">
+                                <div class="server-card-header">
+                                    <div class="server-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                    </div>
+                                    <span class="server-badge">Verified</span>
+                                </div>
+                                <div class="server-name">GitHub MCP</div>
+                                <div class="server-desc">Repository management, issues, PRs, and code search directly from your AI agent.</div>
+                                <div class="server-meta">
+                                    <span class="server-meta-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        4.8
+                                    </span>
+                                    <span class="server-meta-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                        8.7k
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="server-card">
+                                <div class="server-card-header">
+                                    <div class="server-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                                    </div>
+                                    <span class="server-badge">Verified</span>
+                                </div>
+                                <div class="server-name">Slack MCP</div>
+                                <div class="server-desc">Send messages, search channels, and manage your Slack workspace programmatically.</div>
+                                <div class="server-meta">
+                                    <span class="server-meta-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        4.7
+                                    </span>
+                                    <span class="server-meta-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                        6.2k
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By -->
+    <section class="trusted">
+        <div class="container">
+            <p class="trusted-label">Powering AI agents at</p>
+            <div class="trusted-logos">
+                <span class="trusted-logo">Anthropic</span>
+                <span class="trusted-logo">OpenAI</span>
+                <span class="trusted-logo">Vercel</span>
+                <span class="trusted-logo">Linear</span>
+                <span class="trusted-logo">Stripe</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">The Problem</p>
+                <h2 class="section-title">Building AI integrations is painful</h2>
+                <p class="section-subtitle">
+                    Every team reinvents the wheel when connecting their AI agents to external services.
+                </p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon red">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M16 16s-1.5-2-4-2-4 2-4 2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </div>
+                    <h3 class="problem-title">Fragmented ecosystem</h3>
+                    <p class="problem-desc">
+                        MCP servers are scattered across GitHub repos, Discord threads, and blog posts. Finding quality integrations is a treasure hunt.
+                    </p>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-icon orange">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <h3 class="problem-title">Trust & security concerns</h3>
+                    <p class="problem-desc">
+                        No verification process. No security audits. How do you know which servers are safe to give access to your data?
+                    </p>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-icon yellow">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <h3 class="problem-title">Complex setup</h3>
+                    <p class="problem-desc">
+                        Every server has different installation steps, config formats, and dependency requirements. Integration takes hours, not minutes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">The Solution</p>
+                <h2 class="section-title">One place for all MCP servers</h2>
+                <p class="section-subtitle">
+                    MCPHub is the central marketplace where developers discover, install, and trust MCP integrations.
+                </p>
+            </div>
+            
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                    </div>
+                    <h3 class="solution-title">Curated discovery</h3>
+                    <p class="solution-desc">
+                        Browse by category, search by capability, or filter by rating. Find the perfect server in seconds, not hours.
+                    </p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon cyan">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="solution-title">Verified publishers</h3>
+                    <p class="solution-desc">
+                        Security audits, identity verification, and code review. Trust badges that mean something.
+                    </p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon blue">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="7.5 4.21 12 6.81 16.5 4.21"/>
+                            <polyline points="7.5 19.79 7.5 14.6 3 12"/>
+                            <polyline points="21 12 16.5 14.6 16.5 19.79"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3 class="solution-title">One-click install</h3>
+                    <p class="solution-desc">
+                        Standardized installation. Configure once in the registry. Works with Claude, ChatGPT, and any MCP client.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">How It Works</p>
+                <h2 class="section-title">From discovery to integration in minutes</h2>
+                <p class="section-subtitle">
+                    Whether you're using servers or publishing them, MCPHub makes it effortless.
+                </p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Discover</h3>
+                    <p class="step-desc">
+                        Browse categories, search capabilities, read reviews. Find the exact integration you need.
+                    </p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Install</h3>
+                    <p class="step-desc">
+                        One command or click. Auto-generated configs for Claude, GPT, and all major clients.
+                    </p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Connect</h3>
+                    <p class="step-desc">
+                        Authorize with your services. Your AI agent now has superpowers.
+                    </p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Build</h3>
+                    <p class="step-desc">
+                        Focus on your application logic. The infrastructure is handled.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Servers -->
+    <section class="section featured-section" id="servers">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Featured Servers</p>
+                <h2 class="section-title">Popular integrations</h2>
+                <p class="section-subtitle">
+                    Explore the most-loved MCP servers across every category.
+                </p>
+            </div>
+            
+            <div class="category-tabs">
+                <button class="category-tab active">All</button>
+                <button class="category-tab">Productivity</button>
+                <button class="category-tab">Developer Tools</button>
+                <button class="category-tab">Data & Analytics</button>
+                <button class="category-tab">Communication</button>
+                <button class="category-tab">Storage</button>
+            </div>
+            
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #000, #333);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">GitHub</div>
+                            <div class="featured-card-author">by Anthropic</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Full GitHub integration. Repos, issues, PRs, actions, and more.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.9</span>
+                            <span class="featured-card-stat">↓ 24.5k</span>
+                        </div>
+                        <span class="featured-card-badge badge-official">Official</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #5865F2, #7289DA);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">Discord</div>
+                            <div class="featured-card-author">by MCPHub</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Send messages, manage servers, search history, and automate workflows.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.8</span>
+                            <span class="featured-card-stat">↓ 18.2k</span>
+                        </div>
+                        <span class="featured-card-badge badge-verified">Verified</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #4285F4, #34A853);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">Google Docs</div>
+                            <div class="featured-card-author">by DataFlow</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Create, edit, and collaborate on documents. Full Drive integration.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.7</span>
+                            <span class="featured-card-stat">↓ 15.8k</span>
+                        </div>
+                        <span class="featured-card-badge badge-verified">Verified</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #0052CC, #2684FF);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M11.571 11.429H1.714C.768 11.429 0 10.661 0 9.714V1.714C0 .768.768 0 1.714 0h9.857c.947 0 1.715.768 1.715 1.714v8c0 .947-.768 1.715-1.715 1.715zm12.715 12.571h-9.857c-.947 0-1.715-.768-1.715-1.714v-8c0-.947.768-1.715 1.715-1.715h9.857c.947 0 1.714.768 1.714 1.715v8c0 .946-.767 1.714-1.714 1.714z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">Jira</div>
+                            <div class="featured-card-author">by DevTools Inc</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Issue tracking, sprint management, and project automation.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.6</span>
+                            <span class="featured-card-stat">↓ 12.1k</span>
+                        </div>
+                        <span class="featured-card-badge badge-featured">Featured</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #FF6B6B, #EE5A5A);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">Gmail</div>
+                            <div class="featured-card-author">by Anthropic</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Read, compose, and manage emails. Full label and filter support.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.8</span>
+                            <span class="featured-card-stat">↓ 21.3k</span>
+                        </div>
+                        <span class="featured-card-badge badge-official">Official</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #336791, #5E9FD4);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm6 10c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V15z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">PostgreSQL</div>
+                            <div class="featured-card-author">by DBTools</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Query databases, manage schemas, and analyze data directly.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.9</span>
+                            <span class="featured-card-stat">↓ 19.7k</span>
+                        </div>
+                        <span class="featured-card-badge badge-verified">Verified</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #00D4AA, #00B894);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">Stripe</div>
+                            <div class="featured-card-author">by FinOps</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Payments, subscriptions, invoices, and customer management.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.7</span>
+                            <span class="featured-card-stat">↓ 14.2k</span>
+                        </div>
+                        <span class="featured-card-badge badge-verified">Verified</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-card-header">
+                        <div class="featured-card-icon" style="background: linear-gradient(135deg, #FF9500, #FF5E3A);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                        </div>
+                        <div class="featured-card-info">
+                            <div class="featured-card-name">S3</div>
+                            <div class="featured-card-author">by CloudTools</div>
+                        </div>
+                    </div>
+                    <p class="featured-card-desc">Object storage, bucket management, and file operations.</p>
+                    <div class="featured-card-footer">
+                        <div class="featured-card-stats">
+                            <span class="featured-card-stat">⭐ 4.8</span>
+                            <span class="featured-card-stat">↓ 16.9k</span>
+                        </div>
+                        <span class="featured-card-badge badge-featured">Featured</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 48px;">
+                <a href="#" class="btn btn-secondary btn-large">View all 400+ servers →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">For Publishers</p>
+                <h2 class="section-title">List your MCP server</h2>
+                <p class="section-subtitle">
+                    Get discovered by thousands of developers. Choose the visibility level that fits your needs.
+                </p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <p class="pricing-name">Free</p>
+                    <p class="pricing-price">$0</p>
+                    <p class="pricing-desc">Get listed in the directory</p>
+                    
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Basic listing page
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Category placement
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Download analytics
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Community ratings
+                        </li>
+                        <li class="disabled">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            Verified badge
+                        </li>
+                    </ul>
+                    
+                    <a href="#" class="btn btn-secondary pricing-cta">Submit for free</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <p class="pricing-name">Verified</p>
+                    <p class="pricing-price">$29<span>/mo</span></p>
+                    <p class="pricing-desc">Build trust with verification</p>
+                    
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Everything in Free
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <strong>Verified badge</strong>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Code security audit
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Priority search ranking
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Publisher support
+                        </li>
+                    </ul>
+                    
+                    <a href="#" class="btn btn-secondary pricing-cta">Get verified</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <span class="pricing-popular">Most Popular</span>
+                    <p class="pricing-name">Featured</p>
+                    <p class="pricing-price">$99<span>/mo</span></p>
+                    <p class="pricing-desc">Maximum visibility & growth</p>
+                    
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Everything in Verified
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <strong>Featured placement</strong>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Homepage carousel
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Weekly newsletter
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Custom analytics
+                        </li>
+                    </ul>
+                    
+                    <a href="#" class="btn btn-gradient pricing-cta">Get featured</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <p class="pricing-name">Enterprise</p>
+                    <p class="pricing-price">Custom</p>
+                    <p class="pricing-desc">For organizations & vendors</p>
+                    
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Everything in Featured
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <strong>Multiple servers</strong>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Dedicated support
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            API access
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Custom integrations
+                        </li>
+                    </ul>
+                    
+                    <a href="#" class="btn btn-secondary pricing-cta">Contact sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">FAQ</p>
+                <h2 class="section-title">Common questions</h2>
+            </div>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is MCP (Model Context Protocol)?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            MCP (Model Context Protocol) is an open standard created by Anthropic for connecting AI models to external data sources and tools. It allows AI agents to securely access APIs, databases, and services through standardized server implementations.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How is MCPHub different from just using GitHub?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            GitHub hosts code, but MCPHub curates MCP servers specifically. We provide verified publishers, security audits, standardized installation, reviews & ratings, and powerful search across capabilities. Think npm for MCP servers.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What does "Verified" mean?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Verified publishers have passed our identity verification, code security audit, and quality review. We check for security vulnerabilities, proper permission handling, and adherence to MCP best practices. It's a signal that you can trust this server.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I use servers with any AI client?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Yes! MCP is an open protocol. Servers work with Claude Desktop, OpenAI's ecosystem, custom agents, and any MCP-compatible client. We provide installation configs for all major clients.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do I publish my own MCP server?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Create an account, submit your server's GitHub repository or npm package, fill in the metadata (description, capabilities, config schema), and submit for review. Free listings are approved within 24 hours.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is MCPHub free for users?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Absolutely. Browsing, searching, and installing servers is completely free. We only charge publishers who want enhanced visibility (Verified/Featured badges). Individual developers can use the entire catalog at no cost.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to supercharge your AI?</h2>
+            <p class="cta-subtitle">
+                Join thousands of developers building with MCP. Discover the integrations that power the next generation of AI applications.
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="#servers" class="btn btn-gradient btn-large btn-glow">Explore servers</a>
+                <a href="#pricing" class="btn btn-secondary btn-large">Publish yours</a>
+            </div>
+            
+            <div class="cta-trust">
+                <span class="cta-trust-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    400+ MCP servers
+                </span>
+                <span class="cta-trust-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Free forever for users
+                </span>
+                <span class="cta-trust-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Open protocol
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <div class="logo-mark">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">MCP<span>Hub</span></span>
+                    </a>
+                    <p>The marketplace for Model Context Protocol servers. Discover, publish, and connect.</p>
+                </div>
+                
+                <div>
+                    <h4 class="footer-col-title">Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Explore servers</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Submit a server</a></li>
+                        <li><a href="#">For publishers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-col-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">MCP Specification</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-col-title">Community</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-col-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 MCPHub. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('open');
+                
+                // Close all items
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                
+                // Open clicked item if it wasn't open
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+        
+        // Category tabs (visual only for demo)
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
